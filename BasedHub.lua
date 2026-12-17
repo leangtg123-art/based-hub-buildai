@@ -5474,6 +5474,8 @@ end
 -- the ones Shuffle picks from
 Loader.SHUFFLE = { "wraith", "lotion", "brand", "richard", "cinematic" }
 function Loader.run(done, override)
+  -- (without the assets there is no film and no wordmark to show: go straight to the hub)
+  if Assets.lite then done() return end
   -- getgenv().BASED_INTRO = "wraith" | "lotion" | "cinematic" | "quick" | "shuffle" | "off" forces a mode for one launch (testing)
   local forced = B.genv.BASED_INTRO
   override = override or ((MODES[forced] or forced == "off" or forced == "shuffle") and forced or nil)
